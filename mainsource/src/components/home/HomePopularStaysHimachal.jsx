@@ -100,7 +100,6 @@ const HomePopularStaysHimachal = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  console.log(apiData);
   return (
     <>
       {loading ? (
