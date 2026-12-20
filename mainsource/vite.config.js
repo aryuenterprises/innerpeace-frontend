@@ -7,45 +7,24 @@ export default defineConfig({
   build: {
     cssCodeSplit: true,
     minify: "esbuild",
-    chunkSizeWarningLimit: 500,
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (id.includes("node_modules")) {
-            if (
-              id.includes("react-dom") ||
-              id.includes("react-router-dom") ||
-              id.includes("@tanstack/react-query") ||
-              id.includes("/react/")
-            ) {
-              return "react-vendor";
-            }
-            if (id.includes("framer-motion") || id.includes("motion")) {
-              return "motion-vendor";
-            }
-            if (
-              id.includes("swiper") ||
-              id.includes("embla-carousel") ||
-              id.includes("react-multi-carousel") ||
-              id.includes("react-responsive-carousel")
-            ) {
-              return "carousel-vendor";
-            }
-            if (
-              id.includes("lucide-react") ||
-              id.includes("react-icons") ||
-              id.includes("sweetalert2") ||
-              id.includes("react-toastify")
-            ) {
-              return "ui-vendor";
-            }
+            // Keep React + React-dependent UI/context libraries together to prevent
+            // circular chunk evaluation errors (e.g. undefined createContext)
             if (
               id.includes("axios") ||
               id.includes("dompurify") ||
               id.includes("he") ||
-              id.includes("jwt-decode")
+              id.includes("jwt-decode") ||
+              id.includes("sweetalert2")
             ) {
               return "utils-vendor";
+            }
+            if (id.includes("swiper")) {
+              return "swiper-vendor";
             }
           }
         },
