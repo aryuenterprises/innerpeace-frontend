@@ -1,27 +1,29 @@
 import React from "react";
 import { lazy, Suspense } from "react";
-let Header = lazy(() => import("../components/Header"));
-let Footer = lazy(() => import("../components/Footer"));
+import bgImg_dummy5 from "../assets/images/dummy5.jpeg";
+let Header = lazy(() => import("../components/layout/Header"));
+let Footer = lazy(() => import("../components/layout/Footer"));
 import { Link, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { useThemePrograms } from "../hooks/useSiteQueries";
 import { FaLocationDot } from "react-icons/fa6";
 import { PiStarFourFill } from "react-icons/pi";
 import { FaStar } from "react-icons/fa";
 import { FaArrowRight } from "react-icons/fa6";
-import defaultimage from "../assets/defaultimg.png";
+import defaultimage from "../assets/images/defaultimg.png";
 import { useNavigate } from "react-router-dom";
-import whatsapp from "../assets/whatsapp.svg";
-import sendEnquiry from "../assets/sendenquiry.svg";
-import customerservice from "../assets/customerservice.svg";
-import approve from "../assets/approve.svg";
-import insurance from "../assets/insurance.svg";
-import pricetag from "../assets/pricetag.svg";
-import TopHeader from "../components/TopHeader";
+import whatsapp from "../assets/images/whatsapp.svg";
+import sendEnquiry from "../assets/images/sendenquiry.svg";
+import customerservice from "../assets/images/customerservice.svg";
+import approve from "../assets/images/approve.svg";
+import insurance from "../assets/images/insurance.svg";
+import pricetag from "../assets/images/pricetag.svg";
+import TopHeader from "../components/layout/TopHeader";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import GoToTop from "../components/GoToTop";
-import dummyImage from "../assets/dummy5.jpeg";
-import ParallexImage from "../components/ParallexImage";
+import GoToTop from "../components/common/GoToTop";
+import dummyImage from "../assets/images/dummy5.jpeg";
+import ParallexImage from "../components/common/ParallexImage";
 
 function Programs() {
   useEffect(() => {
@@ -54,26 +56,19 @@ function Programs() {
   );
   const upperCasedLocationName = mappedSlicedLocationName.join(" ");
 
-  useEffect(() => {
-    const fetchProgramData = async () => {
-      try {
-        const response = await axios.post(
-          "https://backoffice.innerpece.com/api/v1/get-program",
-          {
-            theme: id ? id : slicedPathName,
-          }
-        );
+  const { data: themeData, isLoading: queryLoading } = useThemePrograms(
+    id ? id : slicedPathName
+  );
 
-        setLoading(false);
-        setApiData(response.data.data);
-        setHeroName(response?.data?.theme_details[0]?.name);
-      } catch (err) {
-        console.log(err);
-        setLoading(false);
-      }
-    };
-    fetchProgramData();
-  }, [id]);
+  useEffect(() => {
+    if (themeData) {
+      setLoading(false);
+      setApiData(themeData.data);
+      setHeroName(themeData?.theme_details?.[0]?.name);
+    } else if (!queryLoading) {
+      setLoading(false);
+    }
+  }, [themeData, queryLoading]);
 
   const paginate = (pageNumber) => {
     setCurrentPage(pageNumber);
@@ -162,7 +157,7 @@ function Programs() {
         <div>
           {/* <div
             id="hero"
-            className="h-64 md:h-80 lg:h-[420px]  relative bg-[url('././assets/dummy5.jpeg')] bg-cover bg-center bg-no-repeat bg-fixed"
+ style={{ backgroundImage: `url(${bgImg_dummy5})` }} className="h-64 md:h-80 lg:h-[420px] relative bg-cover bg-center bg-no-repeat bg-fixed"
           >
             <div className="absolute flex w-full h-full items-center justify-center">
               <div

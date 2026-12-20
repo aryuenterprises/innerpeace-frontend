@@ -1,13 +1,13 @@
 // import React from "react";
 // import { useEffect, useState } from "react";
 // import { lazy, Suspense } from "react";
-// let Footer = lazy(() => import("../components/Footer"));
-// let Header = lazy(() => import("../components/Header"));
-// let SendEnquiryHero = lazy(() => import("../components/SendEnquiryHero"));
-// let SendEnquiryForm = lazy(() => import("../components/SendEnquiryForm"));
-// import whatsapp from "../assets/whatsapp.svg";
-// import TopHeader from "../components/TopHeader";
-// import GoToTop from "../components/GoToTop";
+// let Footer = lazy(() => import("../components/layout/Footer"));
+// let Header = lazy(() => import("../components/layout/Header"));
+// let SendEnquiryHero = lazy(() => import("../components/features/enquiry/SendEnquiryHero"));
+// let SendEnquiryForm = lazy(() => import("../components/features/enquiry/SendEnquiryForm"));
+// import whatsapp from "../assets/images/whatsapp.svg";
+// import TopHeader from "../components/layout/TopHeader";
+// import GoToTop from "../components/common/GoToTop";
 // import { Link } from "react-router-dom";
 // import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 
@@ -92,14 +92,14 @@ import React, { useEffect, useState, lazy, Suspense } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import whatsapp from "../assets/whatsapp.svg";
-import TopHeader from "../components/TopHeader";
-import GoToTop from "../components/GoToTop";
+import whatsapp from "../assets/images/whatsapp.svg";
+import TopHeader from "../components/layout/TopHeader";
+import GoToTop from "../components/common/GoToTop";
 
-let Footer = lazy(() => import("../components/Footer"));
-let Header = lazy(() => import("../components/Header"));
-let SendEnquiryHero = lazy(() => import("../components/SendEnquiryHero"));
-let SendEnquiryForm = lazy(() => import("../components/SendEnquiryForm"));
+let Footer = lazy(() => import("../components/layout/Footer"));
+let Header = lazy(() => import("../components/layout/Header"));
+let SendEnquiryHero = lazy(() => import("../components/features/enquiry/SendEnquiryHero"));
+let SendEnquiryForm = lazy(() => import("../components/features/enquiry/SendEnquiryForm"));
 
 const SendEnquiry = () => {
   useEffect(() => {

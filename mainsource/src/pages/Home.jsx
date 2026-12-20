@@ -1,177 +1,39 @@
-// // import { Suspense, useEffect } from "react";
-// // import { lazy } from "react";
-
-// // let HomeHero = lazy(() => import("../components/home components/HomeHero"));
-// // let HomeTripCategory = lazy(() =>
-// //   import("../components/home components/HomeTripCategory")
-// // );
-// // let HomeChoosePerfectTravelType = lazy(() =>
-// //   import("../components/home components/HomeChoosePerfectTravelType")
-// // );
-// // let HomePopularPrograms = lazy(() =>
-// //   import("../components/home components/HomePopularPrograms")
-// // );
-// // let HomePopularStays = lazy(() =>
-// //   import("../components/home components/HomePopularStays")
-// // );
-// // let HomeLetsGetStarted = lazy(() =>
-// //   import("../components/home components/HomeLetsGetStarted")
-// // );
-// // import HomeBlogs from "../components/home components/HomeBlogs";
-// // import HomePopularStaysHimachal from "../components/home components/HomePopularStaysHimachal";
-// // import Footer from "../components/layouts/Footer";
-// // import HomeHeader from "../components/HomeHeader";
-// // import GoToTop from "../components/GoToTop";
-// // import Reviews from "../components/Reviews";
-// // import TopHeader from "../components/TopHeader";
-
-// // function Home() {
-// //   useEffect(() => {
-// //     document.title = "Home - Innerpece";
-// //   }, []);
-
-// //   return (
-// //     <div>
-// //       <GoToTop />
-
-// //       <Suspense
-// //         fallback={
-// //           <div className="fixed inset-0 flex items-center justify-center backdrop-blur-md bg-transparent">
-// //             <div className="w-16 h-16 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin"></div>
-// //           </div>
-// //         }
-// //       >
-// //         {/* <TopHeader/> */}
-// //         {/* <HomeHeader /> */}
-// //         <HomeHero />
-// //         <HomeTripCategory />
-// //         <HomeChoosePerfectTravelType />
-// //         <HomePopularPrograms />
-// //         <HomeLetsGetStarted />
-// //         <HomePopularStays />
-// //         <HomePopularStaysHimachal />
-// //         {/* <HomeBlogs /> */}
-// //         <Reviews />
-// //         <Footer />
-// //       </Suspense>
-// //     </div>
-// //   );
-// // }
-
-// // export default Home;
-
-
-
-// import { Suspense, useEffect } from "react";
-// import { lazy } from "react";
-// import { Helmet } from "react-helmet-async";
-
-// let HomeHero = lazy(() => import("../components/home components/HomeHero"));
-// let HomeTripCategory = lazy(() =>
-//   import("../components/home components/HomeTripCategory")
-// );
-// let HomeChoosePerfectTravelType = lazy(() =>
-//   import("../components/home components/HomeChoosePerfectTravelType")
-// );
-// let HomePopularPrograms = lazy(() =>
-//   import("../components/home components/HomePopularPrograms")
-// );
-// let HomePopularStays = lazy(() =>
-//   import("../components/home components/HomePopularStays")
-// );
-// let HomeLetsGetStarted = lazy(() =>
-//   import("../components/home components/HomeLetsGetStarted")
-// );
-// import HomeBlogs from "../components/home components/HomeBlogs";
-// import HomePopularStaysHimachal from "../components/home components/HomePopularStaysHimachal";
-// import Footer from "../components/layouts/Footer";
-// import HomeHeader from "../components/HomeHeader";
-// import GoToTop from "../components/GoToTop";
-// import Reviews from "../components/Reviews";
-// import TopHeader from "../components/TopHeader";
-
-// function Home() {
-//   useEffect(() => {
-//     document.title = "Home - Innerpece";
-//   }, []);
-
-//   const jsonLdSchema = {
-//     "@context": "https://schema.org",
-//     "@type": "WebSite",
-//     "name": "Innerpece",
-//     "url": "https://www.innerpece.com/",
-//     "description": "Innerpece offers curated tour packages, trusted travel services, and memorable experiences across India's top destinations."
-//   };
-
-
-  
-
-
-  
-
-//   return (
-//     <div>
-//       <Helmet>
-//         <script type="application/ld+json">
-//           {JSON.stringify(jsonLdSchema)}
-//         </script>
-//       </Helmet>
-
-//       <GoToTop />
-
-//       <Suspense
-//         fallback={
-//           <div className="fixed inset-0 flex items-center justify-center backdrop-blur-md bg-transparent">
-//             <div className="w-16 h-16 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin"></div>
-//           </div>
-//         }
-//       >
-//         <HomeHero />
-//         <HomeTripCategory />
-//         <HomeChoosePerfectTravelType />
-//         <HomePopularPrograms />
-//         <HomeLetsGetStarted />
-//         <HomePopularStays />
-//         <HomePopularStaysHimachal />
-//         <Reviews />
-//         <Footer />
-//       </Suspense>
-//     </div>
-//   );
-// }
-
-// export default Home;
-
-
-
-
-import { Suspense, useEffect } from "react";
-import { lazy } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+import HomeHero from "../components/home/HomeHero";
+import GoToTop from "../components/common/GoToTop";
+import { SectionSkeleton } from "../components/ui/Skeleton";
 
-let HomeHero = lazy(() => import("../components/home components/HomeHero"));
-let HomeTripCategory = lazy(() =>
-  import("../components/home components/HomeTripCategory")
+// Lazy-load below-the-fold sections so HomeHero paints immediately
+const HomeTripCategory = lazy(() =>
+  import("../components/home/HomeTripCategory")
 );
-let HomeChoosePerfectTravelType = lazy(() =>
-  import("../components/home components/HomeChoosePerfectTravelType")
+const HomeChoosePerfectTravelType = lazy(() =>
+  import("../components/home/HomeChoosePerfectTravelType")
 );
-let HomePopularPrograms = lazy(() =>
-  import("../components/home components/HomePopularPrograms")
+const HomePopularPrograms = lazy(() =>
+  import("../components/home/HomePopularPrograms")
 );
-let HomePopularStays = lazy(() =>
-  import("../components/home components/HomePopularStays")
+const HomeLetsGetStarted = lazy(() =>
+  import("../components/home/HomeLetsGetStarted")
 );
-let HomeLetsGetStarted = lazy(() =>
-  import("../components/home components/HomeLetsGetStarted")
+const HomePopularStays = lazy(() =>
+  import("../components/home/HomePopularStays")
 );
-import HomeBlogs from "../components/home components/HomeBlogs";
-import HomePopularStaysHimachal from "../components/home components/HomePopularStaysHimachal";
-import Footer from "../components/layouts/Footer";
-import HomeHeader from "../components/HomeHeader";
-import GoToTop from "../components/GoToTop";
-import Reviews from "../components/Reviews";
-import TopHeader from "../components/TopHeader";
+const HomePopularStaysHimachal = lazy(() =>
+  import("../components/home/HomePopularStaysHimachal")
+);
+const HomeWhyChooseUs = lazy(() =>
+  import("../components/home/HomeWhyChooseUs")
+);
+const HomeHowItWorks = lazy(() =>
+  import("../components/home/HomeHowItWorks")
+);
+const HomeCuratedMoments = lazy(() =>
+  import("../components/home/HomeCuratedMoments")
+);
+const Reviews = lazy(() => import("../components/common/Reviews"));
+const Footer = lazy(() => import("../components/layout/HomeFooter"));
 
 function Home() {
   useEffect(() => {
@@ -182,29 +44,27 @@ function Home() {
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Innerpece",
-    "url": "https://www.innerpece.com/",
-    "description": "Innerpece offers curated tour packages, trusted travel services, and memorable experiences across India's top destinations."
+    name: "Innerpece",
+    url: "https://www.innerpece.com/",
+    description:
+      "Innerpece offers curated tour packages, trusted travel services, and memorable experiences across India's top destinations.",
   };
 
   // Organization Schema
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Innerpece",
-    "url": "https://www.innerpece.com/",
-    "logo": "https://www.innerpece.com/public/favicon.png"
+    name: "Innerpece",
+    url: "https://www.innerpece.com/",
+    logo: "https://www.innerpece.com/favicon.png",
   };
 
   return (
     <div>
       <Helmet>
-        {/* WebSite Schema */}
         <script type="application/ld+json">
           {JSON.stringify(websiteSchema)}
         </script>
-        
-        {/* Organization Schema */}
         <script type="application/ld+json">
           {JSON.stringify(organizationSchema)}
         </script>
@@ -212,21 +72,51 @@ function Home() {
 
       <GoToTop />
 
-      <Suspense
-        fallback={
-          <div className="fixed inset-0 flex items-center justify-center backdrop-blur-md bg-transparent">
-            <div className="w-16 h-16 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin"></div>
-          </div>
-        }
-      >
-        <HomeHero />
+      {/* Above-the-fold Hero renders immediately */}
+      <HomeHero />
+
+      {/* Below-the-fold sections stream in with modern shimmer skeletons */}
+      <Suspense fallback={<SectionSkeleton height="h-64" />}>
         <HomeTripCategory />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton height="h-64" />}>
         <HomeChoosePerfectTravelType />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton height="h-80" />}>
         <HomePopularPrograms />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton height="h-64" />}>
         <HomeLetsGetStarted />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton height="h-80" />}>
         <HomePopularStays />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton height="h-80" />}>
         <HomePopularStaysHimachal />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton height="h-64" />}>
+        <HomeWhyChooseUs />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton height="h-64" />}>
+        <HomeHowItWorks />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton height="h-80" />}>
+        <HomeCuratedMoments />
+      </Suspense>
+
+      <Suspense fallback={<SectionSkeleton height="h-56" />}>
         <Reviews />
+      </Suspense>
+
+      <Suspense fallback={<div className="h-64 w-full skeleton-shimmer" />}>
         <Footer />
       </Suspense>
     </div>
@@ -234,9 +124,3 @@ function Home() {
 }
 
 export default Home;
-
-
-
-
-
-

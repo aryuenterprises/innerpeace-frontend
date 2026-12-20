@@ -1,22 +1,22 @@
 // import React from "react";
 // import { lazy, Suspense } from "react";
-// let Header = lazy(() => import("../components/Header"));
-// let Footer = lazy(() => import("../components/Footer"));
+// let Header = lazy(() => import("../components/layout/Header"));
+// let Footer = lazy(() => import("../components/layout/Footer"));
 // import { Link, useLocation } from "react-router-dom";
 // import { useState, useEffect } from "react";
 // import axios from "axios";
 // import { FaStar } from "react-icons/fa";
-// import defaultimage from "../assets/defaultimg.png";
+// import defaultimage from "../assets/images/defaultimg.png";
 // import { useNavigate } from "react-router-dom";
-// import whatsapp from "../assets/whatsapp.svg";
-// import sendEnquiry from "../assets/sendenquiry.svg";
-// import customerservice from "../assets/customerservice.svg";
-// import approve from "../assets/approve.svg";
-// import insurance from "../assets/insurance.svg";
-// import pricetag from "../assets/pricetag.svg";
-// import GoToTop from "../components/GoToTop";
+// import whatsapp from "../assets/images/whatsapp.svg";
+// import sendEnquiry from "../assets/images/sendenquiry.svg";
+// import customerservice from "../assets/images/customerservice.svg";
+// import approve from "../assets/images/approve.svg";
+// import insurance from "../assets/images/insurance.svg";
+// import pricetag from "../assets/images/pricetag.svg";
+// import GoToTop from "../components/common/GoToTop";
 // import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-// import dummyImage from "../assets/dummy5.jpeg";
+// import dummyImage from "../assets/images/dummy5.jpeg";
 
 // const FilteredList = () => {
 //   let location = useLocation();
@@ -384,20 +384,21 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { usePricewisePrograms } from "../hooks/useSiteQueries";
 import { FaStar } from "react-icons/fa";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import defaultimage from "../assets/defaultimg.png";
-import dummyImage from "../assets/dummy5.jpeg";
-import whatsapp from "../assets/whatsapp.svg";
-import sendEnquiry from "../assets/sendenquiry.svg";
-import customerservice from "../assets/customerservice.svg";
-import approve from "../assets/approve.svg";
-import insurance from "../assets/insurance.svg";
-import pricetag from "../assets/pricetag.svg";
-import GoToTop from "../components/GoToTop";
+import defaultimage from "../assets/images/defaultimg.png";
+import dummyImage from "../assets/images/dummy5.jpeg";
+import whatsapp from "../assets/images/whatsapp.svg";
+import sendEnquiry from "../assets/images/sendenquiry.svg";
+import customerservice from "../assets/images/customerservice.svg";
+import approve from "../assets/images/approve.svg";
+import insurance from "../assets/images/insurance.svg";
+import pricetag from "../assets/images/pricetag.svg";
+import GoToTop from "../components/common/GoToTop";
 
-const Header = lazy(() => import("../components/Header"));
-const Footer = lazy(() => import("../components/Footer"));
+const Header = lazy(() => import("../components/layout/Header"));
+const Footer = lazy(() => import("../components/layout/Footer"));
 
 const FilteredList = () => {
   const navigate = useNavigate();
@@ -411,30 +412,19 @@ const FilteredList = () => {
   const filteredData = window.location.pathname.split("/")[2];
 
   // 🔹 Fetch or set data from state
-  useEffect(() => {
-    setLoading(true);
+  const { data: pricewiseData, isLoading: queryLoading } =
+    usePricewisePrograms(filteredData);
 
-    const fetchProgramData = async () => {
-      try {
-        const response = await axios.get(
-          "https://backoffice.innerpece.com/api/v1/get-pricewise-programs",
-          {
-            params: {
-              price_check: filteredData,
-            },
-          }
-        );
-        setApiData(response.data.packages);
-        setCurrentItem([]);
-        setCurrentPage(1);
-        setLoading(false);
-      } catch (err) {
-        console.error(err);
-        setLoading(false);
-      }
-    };
-    fetchProgramData();
-  }, [filteredData]);
+  useEffect(() => {
+    if (pricewiseData) {
+      setApiData(pricewiseData);
+      setCurrentItem([]);
+      setCurrentPage(1);
+      setLoading(false);
+    } else if (!queryLoading) {
+      setLoading(false);
+    }
+  }, [pricewiseData, queryLoading]);
 
   // 🔹 Update displayed items when page changes or data updates
   useEffect(() => {

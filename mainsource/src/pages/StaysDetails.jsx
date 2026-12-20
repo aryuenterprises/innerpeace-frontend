@@ -1,7 +1,8 @@
 import axios from "axios";
+import { useStayDetails } from "../hooks/useSiteQueries";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import Header from "../components/Header";
+import Header from "../components/layout/Header";
 import { IoCalendarNumberSharp, IoHeartOutline } from "react-icons/io5";
 import {
   FacebookShareButton,
@@ -11,9 +12,9 @@ import {
   LinkedinIcon,
   WhatsappIcon,
 } from "react-share";
-import locationimg from "../assets/location.png";
+import locationimg from "../assets/images/location.png";
 import "react-multi-carousel/lib/styles.css";
-import Footer from "../components/Footer";
+import Footer from "../components/layout/Footer";
 import { IoHeartSharp } from "react-icons/io5";
 import Swal from "sweetalert2";
 import { IoIosContact } from "react-icons/io";
@@ -40,23 +41,24 @@ import { IoClose } from "react-icons/io5";
 import ReCAPTCHA from "react-google-recaptcha";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
-import customerservice from "../assets/customerservice.svg";
-import approve from "../assets/approve.svg";
-import insurance from "../assets/insurance.svg";
-import pricetag from "../assets/pricetag.svg";
+import customerservice from "../assets/images/customerservice.svg";
+import approve from "../assets/images/approve.svg";
+import insurance from "../assets/images/insurance.svg";
+import pricetag from "../assets/images/pricetag.svg";
 import { FaImage } from "react-icons/fa6";
 import { FaChevronLeft, FaChevronRight, FaTimes } from "react-icons/fa";
-import defaultimage from "../assets/defaultimg.png";
-import default_user_image2 from "../assets/default_user_image_2.jpg";
-import star from "../assets/star.png";
+import defaultimage from "../assets/images/defaultimg.png";
+import default_user_image2 from "../assets/images/default_user_image_2.jpg";
+import star from "../assets/images/star.png";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useGoogleLogin } from "@react-oauth/google";
-import CustomDatePicker from "../components/CustomDatePicker";
+import CustomDatePicker from "../components/common/CustomDatePicker";
 
-import TopHeader from "../components/TopHeader";
-import GoToTop from "../components/GoToTop";
+import TopHeader from "../components/layout/TopHeader";
+import GoToTop from "../components/common/GoToTop";
 
+import bgImg_login_image from "../assets/images/login_image.png";
 const StaysDetails = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -124,57 +126,27 @@ const StaysDetails = () => {
     return () => clearInterval(interval);
   }, [apiData?.data?.[0]?.images.length]);
 
+  const storedUserDetails = localStorage.getItem("loginDetails");
+  const parsedUserDetails = storedUserDetails
+    ? JSON.parse(storedUserDetails)
+    : null;
+
   useEffect(() => {
-    const storedUserDetails = localStorage.getItem("loginDetails");
-    const userDetails = storedUserDetails
-      ? JSON.parse(storedUserDetails)
-      : null;
-    setUserDetails(userDetails);
-
-    const storedUserId = localStorage.getItem("loginid");
-
-    setUserId(userDetails?.id);
-
-    let interval = setInterval(() => {
-      setDate(new Date());
-      const today = new Date();
-      const formattedDate = today.toISOString().split("T")[0];
-      setYearMonthDate(formattedDate);
-    }, 1000);
-
-    return () => {
-      clearInterval(interval);
-    };
+    setUserDetails(parsedUserDetails);
   }, []);
 
-  const pathName = window.location.pathname;
-  const slicedLocationName = pathName.split("/")[2];
+  const { data: stayData, isLoading: queryLoading } = useStayDetails({
+    programId: id ? id : slicedLocationName,
+    userId: parsedUserDetails?.id || null,
+  });
 
   useEffect(() => {
-    const storedUserDetails = localStorage.getItem("loginDetails");
-    const userDetails = storedUserDetails
-      ? JSON.parse(storedUserDetails)
-      : null;
-    setUserDetails(userDetails);
+    if (stayData) {
+      setApiData(stayData);
+      setIsWishlisted(stayData?.wishlist);
 
-    const fetchProgramData = async () => {
-      try {
-        const response = await axios.get(
-          "https://backoffice.innerpece.com/api/v1/get-stay-details",
-          {
-            params: {
-              program_id: id ? id : slicedLocationName,
-              user_id: userDetails?.id,
-            },
-          }
-        );
-
-        setApiData(response.data);
-
-        setIsWishlisted(response?.data?.wishlist);
-
-        let modifiedMapHtml = response?.data?.data?.[0].stay_location;
-
+      let modifiedMapHtml = stayData?.data?.[0]?.stay_location;
+      if (modifiedMapHtml) {
         modifiedMapHtml = modifiedMapHtml
           .replace(/width="[^"]*"/g, "")
           .replace(/height="[^"]*"/g, "")
@@ -183,16 +155,13 @@ const StaysDetails = () => {
             /<iframe /,
             '<iframe style="border-radius: 1rem; width: 100%; height: 100%; border:0;" '
           );
-
         setMap(modifiedMapHtml);
-        setSkeletonLoaderLoading(false);
-      } catch (err) {
-        console.log(err);
-        setSkeletonLoaderLoading(false);
       }
-    };
-    fetchProgramData();
-  }, []);
+      setSkeletonLoaderLoading(false);
+    } else if (!queryLoading) {
+      setSkeletonLoaderLoading(false);
+    }
+  }, [stayData, queryLoading]);
 
   const handleWishlistClick = async () => {
     const loginDetails = JSON.parse(localStorage.getItem("loginDetails"));
@@ -2373,7 +2342,7 @@ const StaysDetails = () => {
               </button>
 
               <div className="flex justify-start gap-2 md:gap-5 lg:gap-8 h-full w-full px-2 md:px-4 py-4">
-                <div className=' bg-[url("././assets/login_image.png")] max-sm:hidden  w-1/5  md:w-1/3 flex-shrink bg-cover  bg-center bg-no-repeat'></div>
+ <div style={{ backgroundImage: `url(${bgImg_login_image})` }} className=' max-sm:hidden w-1/5 md:w-1/3 flex-shrink bg-cover bg-center bg-no-repeat'></div>
 
                 <div className="w-full md:w-2/5 flex-grow flex-shrink">
                   <div className="flex flex-col gap-2">

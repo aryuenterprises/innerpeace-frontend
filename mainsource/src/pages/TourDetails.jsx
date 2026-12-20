@@ -1,49 +1,23 @@
 import { lazy, Suspense } from "react";
-let Header = lazy(() => import("../components/Header"));
-let Featuredhero = lazy(() => import("../components/FeaturedHero"));
-let Featured = lazy(() => import("../components/Featured"));
+let Header = lazy(() => import("../components/layout/Header"));
+let Featuredhero = lazy(() => import("../components/features/programs/FeaturedHero"));
+let Featured = lazy(() => import("../components/features/programs/Featured"));
 let TourDetailsTwoComponents = lazy(() =>
-  import("../components/TourDetailsTwoComponents")
+  import("../components/features/tours/TourDetailsTwoComponents")
 );
-let Footer = lazy(() => import("../components/Footer"));
-import { useRef, useEffect, useState } from "react";
+let Footer = lazy(() => import("../components/layout/Footer"));
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
-import GoToTop from "../components/GoToTop";
+import GoToTop from "../components/common/GoToTop";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
+import { useProgramDetails } from "../hooks/useSiteQueries";
 
 function TourDetails() {
   let navigate = useNavigate();
   useEffect(() => {
     document.title = "Tour Details - Innerpece";
   }, []); // Empty dependency array ensures it runs once on mount
-
-  let highlightsRef = useRef(null);
-  let informationRef = useRef(null);
-  let TourPlanningRef = useRef(null);
-  let LocationShareRef = useRef(null);
-  let reviewRef = useRef(null);
-  let dummyRef = useRef(null);
-
-  const handlehighlightsScroll = () => {
-    highlightsRef.current.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleInformationScroll = () => {
-    informationRef.current.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleTourPlanningScroll = () => {
-    TourPlanningRef.current.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleLocationShareScroll = () => {
-    LocationShareRef.current.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const reviewRefScroll = () => {
-    reviewRef.current.scrollIntoView({ behavior: "smooth" });
-  };
   const location = useLocation();
   const { id, cameFrom } = location.state || {};
   const [apiData, setApiData] = useState([]);
@@ -68,47 +42,35 @@ function TourDetails() {
 
   const slicedUserId = window.location.href.split("#")[1];
 
+  const storedUserDetails = localStorage.getItem("loginDetails");
+  const parsedUserDetails = storedUserDetails
+    ? JSON.parse(storedUserDetails)
+    : null;
+
+  const { data: programData, error: programError } = useProgramDetails({
+    programId: id ? id : slicedPathName,
+    userId: parsedUserDetails?.id || null,
+    specificProgramId: slicedUserId || null,
+  });
+
   useEffect(() => {
-    const fetchProgramData = async () => {
-      try {
-        const storedUserDetails = localStorage.getItem("loginDetails");
+    if (programData) {
+      setApiData(programData);
+      setHomeImage(programData.gallery_img);
+      setSelectedPackage(programData.price_title?.[0]);
+      setPriceSelected(programData.price_amount?.[0]);
+    }
+  }, [programData]);
 
-        const userDetails = storedUserDetails
-          ? JSON.parse(storedUserDetails)
-          : null;
-
-        const payload1 = {
-          program_id: id ? id : slicedPathName,
-          user_id: userDetails?.id || null,
-        };
-
-        const payload2 = {
-          program_id: slicedUserId,
-        };
-
-        const response = slicedUserId
-          ? await axios.post(
-              "https://backoffice.innerpece.com/api/v1/specific-program-details",
-              payload2
-            )
-          : await axios.post(
-              "https://backoffice.innerpece.com/api/v1/get-program-details",
-              payload1
-            );
-
-        setApiData(response.data.data);
-        setHomeImage(response.data.data.gallery_img);
-        setSelectedPackage(response.data.data.price_title[0]);
-        setPriceSelected(response.data.data.price_amount[0]);
-      } catch (err) {
-        console.log(err.response.data.message);
-        if ((err.status = 404)) {
-          setApiError(err.response.data.message);
-        }
+  useEffect(() => {
+    if (programError) {
+      const msg = programError?.response?.data?.message;
+      if (msg) console.log(msg);
+      if (programError?.response?.status === 404 || programError?.status === 404) {
+        setApiError(msg);
       }
-    };
-    fetchProgramData();
-  }, []);
+    }
+  }, [programError]);
 
   return (
     <div className="bg-[#FEFEFE]">
@@ -168,22 +130,9 @@ function TourDetails() {
               </div>
             )}
 
-            <Featuredhero
-              handlehighlightsScroll={handlehighlightsScroll}
-              handleInformationScroll={handleInformationScroll}
-              handleTourPlanningScroll={handleTourPlanningScroll}
-              handleLocationShareScroll={handleLocationShareScroll}
-              reviewRefScroll={reviewRefScroll}
-            />
+            <Featuredhero />
             <Featured />
-            <TourDetailsTwoComponents
-              highlightsRef={highlightsRef}
-              LocationShareRef={LocationShareRef}
-              informationRef={informationRef}
-              TourPlanningRef={TourPlanningRef}
-              reviewRef={reviewRef}
-              dummyRef={dummyRef}
-            />
+            <TourDetailsTwoComponents />
             <Footer className="pb-36 md:pb-0" />
           </>
         ) : (

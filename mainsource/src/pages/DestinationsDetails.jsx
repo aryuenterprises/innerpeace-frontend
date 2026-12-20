@@ -1,25 +1,26 @@
 import { lazy, Suspense } from "react";
-let Header = lazy(() => import("../components/Header"));
-let Footer = lazy(() => import("../components/Footer"));
+let Header = lazy(() => import("../components/layout/Header"));
+let Footer = lazy(() => import("../components/layout/Footer"));
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { useDestinationPrograms } from "../hooks/useSiteQueries";
 import { FaLocationDot } from "react-icons/fa6";
-import defaultimage from "../assets/defaultimg.png";
-import whatsapp from "../assets/whatsapp.svg";
-import sendEnquiry from "../assets/sendenquiry.svg";
-import customerservice from "../assets/customerservice.svg";
-import approve from "../assets/approve.svg";
-import insurance from "../assets/insurance.svg";
-import pricetag from "../assets/pricetag.svg";
-import TopHeader from "../components/TopHeader";
-import GoToTop from "../components/GoToTop";
+import defaultimage from "../assets/images/defaultimg.png";
+import whatsapp from "../assets/images/whatsapp.svg";
+import sendEnquiry from "../assets/images/sendenquiry.svg";
+import customerservice from "../assets/images/customerservice.svg";
+import approve from "../assets/images/approve.svg";
+import insurance from "../assets/images/insurance.svg";
+import pricetag from "../assets/images/pricetag.svg";
+import TopHeader from "../components/layout/TopHeader";
+import GoToTop from "../components/common/GoToTop";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { Carousel } from "react-responsive-carousel";
 import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import defaultimg from "../assets/defaultimg.png";
-import dummyImage from "../assets/dummy5.jpeg";
-import ParallexImage from "../components/ParallexImage";
+import defaultimg from "../assets/images/defaultimg.png";
+import dummyImage from "../assets/images/dummy5.jpeg";
+import ParallexImage from "../components/common/ParallexImage";
 
 function DestinationsDetails() {
   useEffect(() => {
@@ -55,32 +56,25 @@ function DestinationsDetails() {
   );
   const upperCasedLocationName = mappedSlicedLocationName.join(" ");
 
+  const { data: destData, isLoading: queryLoading } = useDestinationPrograms(
+    id ? id : slicedPathName
+  );
+
   useEffect(() => {
-    const fetchProgramData = async () => {
-      try {
-        const response = await axios.post(
-          "https://backoffice.innerpece.com/api/v1/get-program",
-          {
-            destination: id ? id : slicedPathName,
-          }
-        );
+    if (destData) {
+      setCurrentPage(1);
+      setApiDistrictData(destData.districtsData);
+      setApiDataBannerImage(destData.city_details?.cities_pic);
+      setApiData(destData.data);
+      setFilteredApiData(destData.data);
+      setLoading(false);
 
-        setCurrentPage(1);
-        setApiDistrictData(response.data.districtsData);
-        setApiDataBannerImage(response.data.city_details.cities_pic);
-        setApiData(response.data.data);
-        setFilteredApiData(response.data.data);
-        setLoading(false);
-
-        const firstProgram = response.data.data[0];
+      const firstProgram = destData.data?.[0];
+      if (firstProgram) {
         const metaOgTitle = document.querySelector("meta[property='og:title']");
         if (metaOgTitle) {
-          metaOgTitle.setAttribute(
-            "content",
-            firstProgram.title || "Default Title"
-          );
+          metaOgTitle.setAttribute("content", firstProgram.title || "Default Title");
         }
-
         const metaOgDescription = document.querySelector(
           "meta[property='og:description']"
         );
@@ -90,7 +84,6 @@ function DestinationsDetails() {
             firstProgram.category || "Default description"
           );
         }
-
         const metaOgImage = document.querySelector("meta[property='og:image']");
         if (metaOgImage) {
           metaOgImage.setAttribute(
@@ -98,12 +91,11 @@ function DestinationsDetails() {
             `https://backoffice.innerpece.com/${firstProgram.cover_img}` || ""
           );
         }
-      } catch (err) {
-        setLoading(false);
       }
-    };
-    fetchProgramData();
-  }, [id]);
+    } else if (!queryLoading) {
+      setLoading(false);
+    }
+  }, [destData, queryLoading]);
 
   const handleCardClick = (id, title) => {
     const formattedTitleName = title

@@ -1,23 +1,25 @@
 import { lazy, Suspense } from "react";
-let Header = lazy(() => import("../components/Header"));
-let Footer = lazy(() => import("../components/Footer"));
+import bgImg_dummy5 from "../assets/images/dummy5.jpeg";
+let Header = lazy(() => import("../components/layout/Header"));
+let Footer = lazy(() => import("../components/layout/Footer"));
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
+import { useStaysByDestination } from "../hooks/useSiteQueries";
 import { FaLocationDot } from "react-icons/fa6";
-import defaultimage from "../assets/defaultimg.png";
-import whatsapp from "../assets/whatsapp.svg";
-import sendEnquiry from "../assets/sendenquiry.svg";
-import customerservice from "../assets/customerservice.svg";
-import approve from "../assets/approve.svg";
-import insurance from "../assets/insurance.svg";
-import pricetag from "../assets/pricetag.svg";
+import defaultimage from "../assets/images/defaultimg.png";
+import whatsapp from "../assets/images/whatsapp.svg";
+import sendEnquiry from "../assets/images/sendenquiry.svg";
+import customerservice from "../assets/images/customerservice.svg";
+import approve from "../assets/images/approve.svg";
+import insurance from "../assets/images/insurance.svg";
+import pricetag from "../assets/images/pricetag.svg";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import { FaStar, FaChevronLeft, FaChevronRight } from "react-icons/fa";
-import defaultimg from "../assets/defaultimg.png";
-import TopHeader from "../components/TopHeader";
-import GoToTop from "../components/GoToTop";
+import defaultimg from "../assets/images/defaultimg.png";
+import TopHeader from "../components/layout/TopHeader";
+import GoToTop from "../components/common/GoToTop";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 
 const StaysList = () => {
@@ -77,30 +79,19 @@ const StaysList = () => {
   );
   const upperCasedLocationName = mappedSlicedLocationName.join(" ");
 
+  const { data: staysData, isLoading: queryLoading } = useStaysByDestination(
+    id ? id : slicedLocationId
+  );
+
   useEffect(() => {
-    const fetchProgramData = async () => {
-      // https://backoffice.innerpece.com/api/v1/get-stays?destination=Ladakh
-      try {
-        const response = await axios.get(
-          "https://backoffice.innerpece.com/api/v1/get-stays",
-          {
-            params: {
-              destination: id ? id : slicedLocationId,
-            },
-          }
-        );
-
-        setApiData(response.data);
-        setFilteredApiData(response.data);
-        setLoading(false);
-      } catch (err) {
-        console.log(err);
-
-        setLoading(false);
-      }
-    };
-    fetchProgramData();
-  }, [pathName]);
+    if (staysData) {
+      setApiData(staysData);
+      setFilteredApiData(staysData);
+      setLoading(false);
+    } else if (!queryLoading) {
+      setLoading(false);
+    }
+  }, [staysData, queryLoading]);
 
   const handleCardClick = (id, stay_title) => {
     navigate(`/staysdetails/${id}`, {
@@ -262,7 +253,7 @@ const StaysList = () => {
         <div
           id="hero"
           className="h-64 md:h-80 lg:h-[420px]  
-     relative bg-[url('././assets/dummy5.jpeg')] bg-cover bg-center bg-no-repeat bg-fixed"
+ relative bg-cover bg-center bg-no-repeat bg-fixed"
         >
           <div className="absolute flex w-full h-full items-center justify-center">
             <div

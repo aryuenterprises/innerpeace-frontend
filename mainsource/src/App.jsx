@@ -1,46 +1,43 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { lazy, Suspense } from "react";
-const Home = lazy(() => import("./pages/Home"));
+import { HelmetProvider } from "react-helmet-async";
+import Home from "./pages/Home";
+import Schema from "./components/common/Schema";
+import { PageLoader } from "./components/ui/Skeleton";
+
+// Lazy-loaded route pages for optimal code splitting
 const AboutUs = lazy(() => import("./pages/AboutUs"));
 const ContactUs = lazy(() => import("./pages/ContactUs"));
 const ProgramsDetails = lazy(() => import("./pages/ProgramsDetails"));
 const StaysList = lazy(() => import("./pages/StaysList"));
-const Login = lazy(() => import("./pages/Login"));
-const SignUp = lazy(() => import("./pages/SignUp"));
+const StaysDetails = lazy(() => import("./pages/StaysDetails"));
+const Login = lazy(() => import("./pages/auth/Login"));
+const SignUp = lazy(() => import("./pages/auth/SignUp"));
 const TourDetails = lazy(() => import("./pages/TourDetails"));
+const Destinations = lazy(() => import("./pages/Destinations"));
 const DestinationsDetails = lazy(() => import("./pages/DestinationsDetails"));
 const PageNotFound = lazy(() => import("./pages/PageNotFound"));
 const HomeFilter = lazy(() => import("./pages/HomeFilter"));
-const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
-const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const FilteredList = lazy(() => import("./pages/FilteredList"));
+const PrivacyPolicy = lazy(() => import("./pages/legal/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/legal/TermsOfService"));
+const Sitemap = lazy(() => import("./pages/legal/Sitemap"));
 const SendEnquiry = lazy(() => import("./pages/SendEnquiry"));
-const Sitemap = lazy(() => import("./pages/Sitemap"));
-const User_Profile = lazy(() => import("./pages/User_Profile"));
-const User_Wishlist = lazy(() => import("./pages/User_Wishlist"));
-const User_Enquiries = lazy(() => import("./pages/User_Enquiries"));
+const User_Profile = lazy(() => import("./pages/profile/User_Profile"));
+const User_Wishlist = lazy(() => import("./pages/profile/User_Wishlist"));
+const User_Enquiries = lazy(() => import("./pages/profile/User_Enquiries"));
 const Faq = lazy(() => import("./pages/Faq"));
-import { HelmetProvider } from "react-helmet-async";
-import Destinations from "./pages/Destinations";
-import StaysDetails from "./pages/StaysDetails";
-import FilteredList from "./pages/FilteredList";
-import CreateEvent from "./pages/CreateEvent";
-import EventsHistory from "./pages/EventsHistory";
-import ManageEvent from "./pages/ManageEvent";
-import EventRegisterPage from "./pages/EventRegisterPage";
-import Schema from "./components/Schema";
+const CreateEvent = lazy(() => import("./pages/events/CreateEvent"));
+const EventsHistory = lazy(() => import("./pages/events/EventsHistory"));
+const ManageEvent = lazy(() => import("./pages/events/ManageEvent"));
+const EventRegisterPage = lazy(() => import("./pages/events/EventRegisterPage"));
 
 function App() {
   return (
     <HelmetProvider>
       <BrowserRouter>
-        <Suspense
-          fallback={
-            <div className="fixed inset-0 flex items-center justify-center backdrop-blur-md bg-transparent">
-              <div className="w-16 h-16 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin"></div>
-            </div>
-          }
-        >
-          <Schema/>
+        <Suspense fallback={<PageLoader />}>
+          <Schema />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/createEvent" element={<CreateEvent />} />

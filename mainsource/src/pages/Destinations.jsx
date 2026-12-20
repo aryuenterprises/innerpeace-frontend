@@ -1,13 +1,13 @@
 // import React, { lazy, Suspense, useEffect } from "react";
-// import TopHeader from "../components/TopHeader";
-// import GoToTop from "../components/GoToTop";
+// import TopHeader from "../components/layout/TopHeader";
+// import GoToTop from "../components/common/GoToTop";
 
-// const Header = lazy(() => import("../components/Header"));
-// const DestinationsHero = lazy(() => import("../components/DestinationsHero"));
+// const Header = lazy(() => import("../components/layout/Header"));
+// const DestinationsHero = lazy(() => import("../components/features/destinations/DestinationsHero"));
 // const DestinationsSearch = lazy(() =>
-//   import("../components/DestinationsSearch")
+//   import("../components/features/destinations/DestinationsSearch")
 // );
-// const Footer = lazy(() => import("../components/Footer"));
+// const Footer = lazy(() => import("../components/layout/Footer"));
 
 // function Destinations() {
 //   useEffect(() => {
@@ -66,15 +66,15 @@
 
 import React, { lazy, Suspense, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
-import TopHeader from "../components/TopHeader";
-import GoToTop from "../components/GoToTop";
+import TopHeader from "../components/layout/TopHeader";
+import GoToTop from "../components/common/GoToTop";
 
-const Header = lazy(() => import("../components/Header"));
-const DestinationsHero = lazy(() => import("../components/DestinationsHero"));
+const Header = lazy(() => import("../components/layout/Header"));
+const DestinationsHero = lazy(() => import("../components/features/destinations/DestinationsHero"));
 const DestinationsSearch = lazy(() =>
-  import("../components/DestinationsSearch")
+  import("../components/features/destinations/DestinationsSearch")
 );
-const Footer = lazy(() => import("../components/Footer"));
+const Footer = lazy(() => import("../components/layout/Footer"));
 
 function Destinations() {
   useEffect(() => {

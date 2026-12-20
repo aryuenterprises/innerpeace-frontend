@@ -2,16 +2,16 @@
 // import { useEffect, useState } from "react";
 // import { Suspense } from "react";
 // import { lazy } from "react";
-// let Header = lazy(() => import("../components/Header"));
-// let AboutUsHero = lazy(() => import("../components/AboutUsHero"));
-// let AboutUsMission = lazy(() => import("../components/AboutUsOurMission"));
-// let AboutUsOurStory = lazy(() => import("../components/AboutUsOurStory"));
-// let AboutUsOurValue = lazy(() => import("../components/AboutUsOurValue"));
-// let AboutUsGroupImg = lazy(() => import("../components/AboutUsGroupImg"));
-// let Footer = lazy(() => import("../components/Footer"));
-// import whatsapp from "../assets/whatsapp.svg";
-// import TopHeader from "../components/TopHeader";
-// import GoToTop from "../components/GoToTop";
+// let Header = lazy(() => import("../components/layout/Header"));
+// let AboutUsHero = lazy(() => import("../components/features/about/AboutUsHero"));
+// let AboutUsMission = lazy(() => import("../components/features/about/AboutUsOurMission"));
+// let AboutUsOurStory = lazy(() => import("../components/features/about/AboutUsOurStory"));
+// let AboutUsOurValue = lazy(() => import("../components/features/about/AboutUsOurValue"));
+// let AboutUsGroupImg = lazy(() => import("../components/features/about/AboutUsGroupImg"));
+// let Footer = lazy(() => import("../components/layout/Footer"));
+// import whatsapp from "../assets/images/whatsapp.svg";
+// import TopHeader from "../components/layout/TopHeader";
+// import GoToTop from "../components/common/GoToTop";
 // import { Link } from "react-router-dom";
 // import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 
@@ -88,17 +88,17 @@ import React, { useEffect, useState, Suspense, lazy } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import whatsapp from "../assets/whatsapp.svg";
-import TopHeader from "../components/TopHeader";
-import GoToTop from "../components/GoToTop";
+import whatsapp from "../assets/images/whatsapp.svg";
+import TopHeader from "../components/layout/TopHeader";
+import GoToTop from "../components/common/GoToTop";
 
-let Header = lazy(() => import("../components/Header"));
-let AboutUsHero = lazy(() => import("../components/AboutUsHero"));
-let AboutUsMission = lazy(() => import("../components/AboutUsOurMission"));
-let AboutUsOurStory = lazy(() => import("../components/AboutUsOurStory"));
-let AboutUsOurValue = lazy(() => import("../components/AboutUsOurValue"));
-let AboutUsGroupImg = lazy(() => import("../components/AboutUsGroupImg"));
-let Footer = lazy(() => import("../components/Footer"));
+let Header = lazy(() => import("../components/layout/Header"));
+let AboutUsHero = lazy(() => import("../components/features/about/AboutUsHero"));
+let AboutUsMission = lazy(() => import("../components/features/about/AboutUsOurMission"));
+let AboutUsOurStory = lazy(() => import("../components/features/about/AboutUsOurStory"));
+let AboutUsOurValue = lazy(() => import("../components/features/about/AboutUsOurValue"));
+let AboutUsGroupImg = lazy(() => import("../components/features/about/AboutUsGroupImg"));
+let Footer = lazy(() => import("../components/layout/Footer"));
 
 function AboutUs() {
   useEffect(() => {

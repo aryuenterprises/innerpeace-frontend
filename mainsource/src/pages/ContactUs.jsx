@@ -1,20 +1,20 @@
 // import React from "react";
 // import { lazy, Suspense } from "react";
-// let Header = lazy(() => import("../components/Header"));
-// let ContactUsHero = lazy(() => import("../components/ContactUsHero"));
+// let Header = lazy(() => import("../components/layout/Header"));
+// let ContactUsHero = lazy(() => import("../components/features/contact/ContactUsHero"));
 // let ContactUsGetInTouch = lazy(() =>
-//   import("../components/ContactUsGetInTouch")
+//   import("../components/features/contact/ContactUsGetInTouch")
 // );
 // let ContactUsVisitOurOffice = lazy(() =>
-//   import("../components/ContactUsVisitOurOffice")
+//   import("../components/features/contact/ContactUsVisitOurOffice")
 // );
-// let ContactUsVisitOurFaq = lazy(() => import("../components/ContactUsFaq"));
-// let Footer = lazy(() => import("../components/Footer"));
+// let ContactUsVisitOurFaq = lazy(() => import("../components/features/contact/ContactUsFaq"));
+// let Footer = lazy(() => import("../components/layout/Footer"));
 
 // import { useEffect, useState } from "react";
-// import whatsapp from "../assets/whatsapp.svg";
-// import TopHeader from "../components/TopHeader";
-// import GoToTop from "../components/GoToTop";
+// import whatsapp from "../assets/images/whatsapp.svg";
+// import TopHeader from "../components/layout/TopHeader";
+// import GoToTop from "../components/common/GoToTop";
 // import { Link } from "react-router-dom";
 // import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 
@@ -107,20 +107,20 @@ import React, { lazy, Suspense, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
-import whatsapp from "../assets/whatsapp.svg";
-import TopHeader from "../components/TopHeader";
-import GoToTop from "../components/GoToTop";
+import whatsapp from "../assets/images/whatsapp.svg";
+import TopHeader from "../components/layout/TopHeader";
+import GoToTop from "../components/common/GoToTop";
 
-let Header = lazy(() => import("../components/Header"));
-let ContactUsHero = lazy(() => import("../components/ContactUsHero"));
+let Header = lazy(() => import("../components/layout/Header"));
+let ContactUsHero = lazy(() => import("../components/features/contact/ContactUsHero"));
 let ContactUsGetInTouch = lazy(() =>
-  import("../components/ContactUsGetInTouch")
+  import("../components/features/contact/ContactUsGetInTouch")
 );
 let ContactUsVisitOurOffice = lazy(() =>
-  import("../components/ContactUsVisitOurOffice")
+  import("../components/features/contact/ContactUsVisitOurOffice")
 );
-let ContactUsVisitOurFaq = lazy(() => import("../components/ContactUsFaq"));
-let Footer = lazy(() => import("../components/Footer"));
+let ContactUsVisitOurFaq = lazy(() => import("../components/features/contact/ContactUsFaq"));
+let Footer = lazy(() => import("../components/layout/Footer"));
 
 function ContactUs() {
   useEffect(() => {

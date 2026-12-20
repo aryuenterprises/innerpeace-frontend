@@ -1,19 +1,19 @@
 import React, { useEffect, useState } from "react";
-import uparrow from "../assets/uparrow.png";
-import downarrow from "../assets/downarrow.png";
-import axios from "axios";
+import uparrow from "../assets/images/uparrow.png";
+import downarrow from "../assets/images/downarrow.png";
+import { useFaq } from "../hooks/useSiteQueries";
 import { lazy, Suspense } from "react";
-let Footer = lazy(() => import("../components/Footer"));
-let Header = lazy(() => import("../components/Header"));
-import whatsapp from "../assets/whatsapp.svg";
-import TopHeader from "../components/TopHeader";
-import GoToTop from "../components/GoToTop";
+let Footer = lazy(() => import("../components/layout/Footer"));
+let Header = lazy(() => import("../components/layout/Header"));
+import whatsapp from "../assets/images/whatsapp.svg";
+import TopHeader from "../components/layout/TopHeader";
+import GoToTop from "../components/common/GoToTop";
 import { Link } from "react-router-dom";
 import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 
 function Faq() {
   const [openIndex, setOpenIndex] = useState(0);
-  const [faqs, setFeqs] = useState([]);
+  const { data: faqs = [] } = useFaq();
 
   const [isLoading, setIsLoading] = useState(true); // Loading state
 
@@ -25,17 +25,6 @@ function Faq() {
 
     return () => clearTimeout(timer); // Cleanup timeout
   }, []); // Empty dependency array ensures it runs once on mount
-
-  useEffect(() => {
-    async function getDataFromApi() {
-      let response = await axios.get(
-        `https://backoffice.innerpece.com/api/v1/faq`
-      );
-      setFeqs(response.data.faqs);
-    }
-
-    getDataFromApi();
-  }, []);
 
   // Toggle the open index based on clicked item
   const toggleFaq = (index) => {

@@ -1,6 +1,6 @@
 import React from "react";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import Header from "../components/layout/Header";
+import Footer from "../components/layout/Footer";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import axios from "axios";
@@ -18,9 +18,11 @@ import { FaStar } from "react-icons/fa";
 import { IoBedSharp } from "react-icons/io5";
 import { FaArrowRight } from "react-icons/fa6";
 
-import defaultimage from "../assets/defaultimg.png";
-import TopHeader from "../components/TopHeader";
+import defaultimage from "../assets/images/defaultimg.png";
+import TopHeader from "../components/layout/TopHeader";
 
+import bgImg_explorepopularpackagehero from "../assets/images/explorepopularpackagehero.jpg";
+import bgImg_blurbg from "../assets/images/blurbg.png";
 function DestinationsDetails() {
   useEffect(() => {
     document.title = "Filter Details - Innerpece";
@@ -261,11 +263,11 @@ function DestinationsDetails() {
 
         <div
           id="hero"
-          className="h-64 md:h-80  lg:h-[380px] rounded-lg mt-8 md:mt-10 lg:mt-16 relative bg-[url('././assets/explorepopularpackagehero.jpg')] bg-cover bg-center"
+ style={{ backgroundImage: `url(${bgImg_explorepopularpackagehero})` }} className="h-64 md:h-80 lg:h-[380px] rounded-lg mt-8 md:mt-10 lg:mt-16 relative bg-cover bg-center"
         >
           <div
             id="blur"
-            className="absolute h-[60%] w-[85%] md:w-[65%] lg:w-[60%] rounded-lg flex flex-col justify-center top-11 md:top-10 lg:top-16 left-6 md:left-10 lg:left-16 px-3 py-1 md:px-8 md:py-3 bg-[url('././assets/blurbg.png')] bg-cover bg-center"
+ style={{ backgroundImage: `url(${bgImg_blurbg})` }} className="absolute h-[60%] w-[85%] md:w-[65%] lg:w-[60%] rounded-lg flex flex-col justify-center top-11 md:top-10 lg:top-16 left-6 md:left-10 lg:left-16 px-3 py-1 md:px-8 md:py-3 bg-cover bg-center"
           >
             <h1 className="text-white text-lg md:text-2xl lg:text-4xl font-semibold">{`Explore ${
               apiData.length > 0 ? apiData[0].title : ""
